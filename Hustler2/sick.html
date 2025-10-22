@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="select(`rock`)">rock</button>
+    <button onclick="select(`scissers`)">scissers</button>
+    <button onclick="select(`paper`)">paper</button>
+    <p id="my-choose"></p>
+    <p id="pc-choose"></p>
+    <p id="whowin"></p>
+    <script>
+      let result = document.getElementById("my-choose");
+
+      let pc = document.getElementById("pc-choose");
+
+      let defination = document.getElementById("whowin");
+
+      function select(Choose) {
+        const randomNum = Math.floor(Math.random() * 3) + 1;
+        let pcChoose = "";
+
+        if (randomNum === 1) {
+          pcChoose = "rock";
+        }
+        if (randomNum === 2) {
+          pcChoose = "scissers";
+        }
+        if (randomNum === 3) {
+          pcChoose = "paper";
+        }
+
+        result.innerHTML = Choose + " --> your chose";
+        pc.innerHTML = pcChoose + "--> pc choose";
+
+        if (pcChoose == "rock" && Choose == "scissers") {
+          defination.innerHTML = "pc win";
+          return;
+        }
+        if (pcChoose == "scissers" && Choose == "paper") {
+          defination.innerHTML = "pc win";
+
+          return;
+        }
+        if (pcChoose == "paper" && Choose == "rock") {
+          defination.innerHTML = "pc win";
+
+          return;
+        } else {
+          if (pcChoose === Choose) {
+            defination.innerHTML = "tie";
+
+            return;
+          } else {
+            defination.innerHTML = "you win";
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
